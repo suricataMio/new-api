@@ -277,7 +277,7 @@ export function SetupWizard() {
   }
 
   return (
-    <div className='bg-muted/40 relative min-h-svh py-10'>
+    <div className='bg-background relative min-h-svh py-10'>
       <div className='absolute top-4 right-4 sm:top-6 sm:right-6'>
         <LanguageSwitcher />
       </div>
@@ -285,12 +285,12 @@ export function SetupWizard() {
         <div className='flex flex-col items-center gap-3'>
           <div className='relative h-12 w-12'>
             {systemConfigLoading ? (
-              <Skeleton className='absolute inset-0 rounded-full' />
+              <Skeleton className='absolute inset-0 rounded-md' />
             ) : (
               <img
                 src={logo}
                 alt={t('System logo')}
-                className='h-12 w-12 rounded-full object-cover shadow-sm'
+                className='ring-border h-12 w-12 rounded-md object-cover ring-1'
               />
             )}
           </div>
@@ -308,7 +308,7 @@ export function SetupWizard() {
           </p>
         </div>
 
-        <Card className='shadow-lg'>
+        <Card>
           <CardHeader className='space-y-2'>
             <CardTitle className='text-xl font-semibold'>
               {t('System setup wizard')}
@@ -327,9 +327,9 @@ export function SetupWizard() {
                   <li
                     key={step.titleKey}
                     className={cn(
-                      'rounded-xl border p-3',
+                      'rounded-lg border p-3 transition-colors',
                       isActive
-                        ? 'border-primary ring-primary/20 ring-2'
+                        ? 'border-primary bg-primary/5 ring-primary/20 ring-2'
                         : isCompleted
                           ? 'border-primary/40 bg-primary/5'
                           : 'border-muted bg-card'

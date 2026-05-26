@@ -41,12 +41,14 @@ export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
           <SidebarProvider defaultOpen={defaultOpen} className='flex-col'>
             <SkipToMain />
             <AppHeader />
-            <div className='flex min-h-0 w-full flex-1'>
+            <div className='flex min-h-0 w-full flex-1 px-2 pb-2 md:px-3 md:pb-3'>
               <AppSidebar />
               <SidebarInset
                 className={cn(
                   '@container/content',
-                  'h-[calc(100svh-var(--app-header-height,0px))]',
+                  'h-[calc(100svh-var(--app-header-height,0px)-0.5rem)]',
+                  'border-border/80 overflow-hidden border shadow-xs',
+                  'md:h-[calc(100svh-var(--app-header-height,0px)-0.75rem)]',
                   'peer-data-[variant=inset]:h-[calc(100svh-var(--app-header-height,0px)-(var(--spacing)*4))]'
                 )}
               >

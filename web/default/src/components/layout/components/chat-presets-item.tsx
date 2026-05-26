@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useMemo, useCallback, useRef, useState } from 'react'
+import { useMemo, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { ExternalLink, Loader2, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -213,6 +213,15 @@ export function ChatPresetsItem({ item }: { item: NavChatPresets }) {
   )
 
   const normalizedHref = normalizeHref(href)
+  const isChatRoute = normalizedHref.startsWith('/chat/')
+  const [isOpen, setIsOpen] = useState(() => isChatRoute)
+
+  useEffect(() => {
+    if (isChatRoute) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setIsOpen(true)
+    }
+  }, [isChatRoute])
 
   // Don't render if no visible presets
   if (visiblePresets.length === 0) {
@@ -249,7 +258,8 @@ export function ChatPresetsItem({ item }: { item: NavChatPresets }) {
   // Expanded state - render collapsible menu
   return (
     <Collapsible
-      defaultOpen={normalizedHref.startsWith('/chat')}
+      open={isOpen}
+      onOpenChange={setIsOpen}
       className='group/collapsible'
       render={<SidebarMenuItem />}
     >

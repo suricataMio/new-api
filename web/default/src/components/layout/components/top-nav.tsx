@@ -56,7 +56,7 @@ export function TopNav({ className, links, ...props }: TopNavProps) {
       <div className='lg:hidden'>
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger
-            render={<Button size='icon' variant='outline' className='size-7' />}
+            render={<Button size='icon-sm' variant='outline' />}
           >
             <Menu />
           </DropdownMenuTrigger>
@@ -94,10 +94,7 @@ export function TopNav({ className, links, ...props }: TopNavProps) {
 
       {/* 桌面端水平导航 */}
       <nav
-        className={cn(
-          'hidden items-center space-x-4 lg:flex lg:space-x-4 xl:space-x-6',
-          className
-        )}
+        className={cn('hidden items-center gap-1 lg:flex', className)}
         {...props}
       >
         {normalizedLinks.map(({ title, href, isActive, disabled, external }) =>
@@ -107,7 +104,10 @@ export function TopNav({ className, links, ...props }: TopNavProps) {
               href={href}
               target='_blank'
               rel='noopener noreferrer'
-              className={`hover:text-primary text-sm font-medium transition-colors ${isActive ? '' : 'text-muted-foreground'}`}
+              className={cn(
+                'hover:bg-muted hover:text-foreground rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors',
+                !isActive && 'text-muted-foreground'
+              )}
             >
               {title}
             </a>
@@ -116,7 +116,10 @@ export function TopNav({ className, links, ...props }: TopNavProps) {
               key={`${title}-${href}`}
               to={href}
               disabled={disabled}
-              className={`hover:text-primary text-sm font-medium transition-colors ${isActive ? '' : 'text-muted-foreground'}`}
+              className={cn(
+                'hover:bg-muted hover:text-foreground rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors',
+                !isActive && 'text-muted-foreground'
+              )}
             >
               {title}
             </Link>

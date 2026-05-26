@@ -30,19 +30,20 @@ export function AuthLayout({ children }: AuthLayoutProps) {
   const { systemName, logo, loading } = useSystemConfig()
 
   return (
-    <div className='relative grid h-svh max-w-none'>
+    <div className='bg-background relative grid min-h-svh max-w-none overflow-x-hidden'>
+      <div className='bg-muted/45 absolute inset-y-0 left-0 hidden w-[42%] border-r lg:block' />
       <Link
         to='/'
-        className='absolute top-4 left-4 z-10 flex items-center gap-2 transition-opacity hover:opacity-80 sm:top-8 sm:left-8'
+        className='hover:bg-muted absolute top-4 left-4 z-10 flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors sm:top-6 sm:left-6'
       >
-        <div className='relative h-8 w-8'>
+        <div className='relative size-8'>
           {loading ? (
-            <Skeleton className='absolute inset-0 rounded-full' />
+            <Skeleton className='absolute inset-0 rounded-md' />
           ) : (
             <img
               src={logo}
               alt={t('Logo')}
-              className='h-8 w-8 rounded-full object-cover'
+              className='ring-border size-8 rounded-md object-cover ring-1'
             />
           )}
         </div>
@@ -52,8 +53,8 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           <h1 className='text-xl font-medium'>{systemName}</h1>
         )}
       </Link>
-      <div className='container flex items-center pt-16 sm:pt-0'>
-        <div className='mx-auto flex w-full flex-col justify-center space-y-2 px-4 py-8 sm:w-[480px] sm:p-8'>
+      <div className='relative container flex min-h-svh items-center py-20 sm:py-16'>
+        <div className='bg-card text-card-foreground ring-border/80 mx-auto flex w-full flex-col justify-center gap-2 rounded-lg px-4 py-8 shadow-xs ring-1 sm:w-[480px] sm:p-8'>
           {children}
         </div>
       </div>
